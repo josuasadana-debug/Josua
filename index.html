@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josua Luhut Sadana · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#0a1320);--card:light-dark(#ffffff,#122036);--ink:light-dark(#0f1b2d,#eef1f5);--mute:light-dark(#4a5568,#a9b4c4);
+--line:light-dark(#e5e5e3,#22344f);--navy:#0f1b2d;--or:#e07b2e;--or2:light-dark(#a84f14,#f3a560);--soft:light-dark(#fbeee2,#2a2218);--track:light-dark(#ecebe6,#1b2c45);--grid:light-dark(rgba(15,27,45,.055),rgba(255,255,255,.035));--glow:light-dark(rgba(224,123,46,.12),rgba(224,123,46,.10))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3,.k b{font-family:"Space Grotesk",Inter,sans-serif}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+/* sidebar */
+.side{background:var(--navy);color:#eef1f5;position:sticky;top:0;height:100vh;overflow:auto;padding:28px 24px;display:flex;flex-direction:column;gap:22px}
+.me{display:flex;flex-direction:column;gap:14px}
+.mono{width:64px;height:64px;border-radius:16px;background:var(--or);color:#fff;display:grid;place-items:center;font:700 26px "Space Grotesk",sans-serif;letter-spacing:.5px}
+.me h1{font-size:30px;line-height:1.05;margin:0}
+.me p{margin:0;color:#b9c4d4;font-size:15px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:#b9c4d4;font-weight:500}
+.nav a:hover{background:#18283f;color:#fff}
+.nav a.on{background:#1d2f49;color:#fff;box-shadow:inset 3px 0 var(--or)}
+.nav a:focus-visible,button:focus-visible,.cert:focus-visible,.btn:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.reach{margin-top:auto;font-size:14px;color:#b9c4d4;display:grid;gap:6px;border-top:1px solid #24364f;padding-top:18px}
+.reach a{text-decoration:none}.reach a:hover{color:#fff;text-decoration:underline}
+.reach b{color:#fff;font-weight:600}
+/* main */
+main{padding:28px clamp(16px,3vw,40px) 64px;max-width:1320px;width:100%;background:radial-gradient(1200px 500px at 90% -10%,var(--glow),transparent 70%)}
+section{padding-top:4px}
+section[hidden],.card[hidden]{display:none}
+section>h2{font-size:clamp(26px,3vw,36px);line-height:1.08;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:19px;line-height:1.2;margin:0 0 6px}
+.lab{font-size:13px;font-weight:600;color:var(--or2);margin:0 0 4px}
+.mute{color:var(--mute)}
+p{margin:0 0 10px}
+/* hero */
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.hero{background:var(--navy);color:#eef1f5;border-radius:14px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+.hero h2{font-size:clamp(30px,3.6vw,48px);line-height:1.05;margin:0;color:#fff}
+.hero p{color:#c7d0dc;margin:0;max-width:56ch}
+.hero .lab{color:#f3a560;margin:0}
+.open{font-size:15px;color:#f3a560!important;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#24364f;border-radius:10px;overflow:hidden;margin-top:auto}
+.k{background:#14243a;padding:14px 16px}
+.k b{display:block;font-size:clamp(30px,3vw,40px);line-height:1;color:#fff;font-weight:600}
+.k span{font-size:14px;color:#b9c4d4}
+.k.hot{background:var(--or)}.k.hot b,.k.hot span{color:#fff}
+.sim{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sim video{width:100%;aspect-ratio:900/567;object-fit:contain;background:linear-gradient(#d0d2d6 50%,#fff 50%)}
+.sim .in{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.st div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.st b{display:block;font:600 18px "Space Grotesk",sans-serif;color:var(--or2);white-space:nowrap}
+.st span{font-size:13px;color:var(--mute);line-height:1.3;display:block}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr)}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+:root[data-theme=dark] .btn{background:var(--or)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--or)}}
+.btn.hot{background:var(--or)!important;color:#fff}
+.btn.ghost{background:transparent!important;border:1px solid #3a4c66;color:#fff}
+.btn.ghost:hover{border-color:#f3a560}
+/* bars */
+.cmp{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px}
+.row .n{color:var(--mute);line-height:1.25}
+.bars{display:grid;gap:4px}
+.bar{position:relative;height:22px;background:var(--track);border-radius:5px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:#9aa6b6}
+.bar.new i{background:var(--or)}
+.bar em{position:absolute;left:8px;top:0;line-height:22px;font-style:normal;font-size:13px;font-weight:600;color:#0f1b2d}
+.bar.new em{color:#fff}
+.note{font-size:13px;color:var(--mute)}
+/* timeline */
+.tl{display:grid;gap:10px}
+.axis,.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;align-items:center}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.track{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/7));border-radius:4px}
+.seg{position:absolute;top:4px;bottom:4px;border-radius:5px;background:#9aa6b6;min-width:8px}
+.seg.work{background:var(--navy)}
+:root[data-theme=dark] .seg.work{background:#6f86a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg.work{background:#6f86a8}}
+.seg.now{background:var(--or)}
+.seg.short{background:repeating-linear-gradient(135deg,var(--navy) 0 4px,#5b6b82 4px 8px)}
+.seg.edu{background:#b9c4d4}.seg.org{background:#d8cbb8}
+:root[data-theme=dark] .seg.short{background:repeating-linear-gradient(135deg,#6f86a8 0 4px,#2c3e58 4px 8px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg.short{background:repeating-linear-gradient(135deg,#6f86a8 0 4px,#2c3e58 4px 8px)}}
+.tg{font-size:13px;font-weight:600;color:var(--or2);margin:6px 0 2px}
+.tg:first-child{margin-top:0}
+.tr .who b{display:block;font-size:15px;line-height:1.25}
+.tr .who span{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;background:var(--track);color:var(--ink);margin-top:4px}
+.tag.full{background:var(--navy);color:#fff}
+:root[data-theme=dark] .tag.full{background:#6f86a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.full{background:#6f86a8}}
+.jg{font-size:15px;font-weight:600;margin:22px 0 10px}
+.jobs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.jobs .card{padding:16px}
+.jobs h3{font-size:17px}
+.six{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.six .card{padding:16px}
+.six h3{font-size:17px}
+.six p{font-size:15px;color:var(--mute);margin:0}
+/* case studies */
+.case{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:20px;align-items:start}
+.case dl{margin:0;display:grid;gap:14px}
+.case dt{font-size:13px;font-weight:600;color:var(--or2)}
+.case dd{margin:2px 0 0}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.spec td:first-child{color:var(--mute);width:7.5em;padding-right:12px}
+.shot{border-radius:10px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+#ptabs{flex-wrap:wrap}@media(max-width:600px){#ptabs{flex-wrap:nowrap}}
+.tabs button,.vbar button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true],.vbar button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .tabs button[aria-selected=true],:root[data-theme=dark] .vbar button[aria-pressed=true]{background:var(--or);border-color:var(--or)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-selected=true],:root:not([data-theme=light]) .vbar button[aria-pressed=true]{background:var(--or);border-color:var(--or)}}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:10px;aspect-ratio:4/3;border:1px solid var(--line)}
+.gal .wide{grid-column:1/-1}.gal .wide img{aspect-ratio:auto;object-fit:contain;background:#fff}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tools span{background:var(--track);border-radius:6px;padding:3px 9px;font-size:14px}
+/* skills */
+.three{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.three .card{display:flex;flex-direction:column}
+.three .card>.mute{flex:1}
+.three .tools span{background:var(--soft);color:var(--or2);font-weight:500}
+.ev{font-size:14px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.ev a{color:var(--or2);font-weight:600;text-underline-offset:3px}
+.sk{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:16px}
+/* creds */
+.certs{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.cert{all:unset;cursor:zoom-in;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-sizing:border-box}
+.cert img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
+.cert span{font-size:14px;font-weight:600;padding:0 4px 4px}
+.cert small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.edu{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px}
+.dark{background:var(--navy);color:#eef1f5;border-color:var(--navy)}
+.dark .lab{color:#f3a560}.dark .mute{color:#b9c4d4}
+/* contact */
+.talk{background:var(--navy);color:#fff;border-radius:14px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.talk h2{font-size:clamp(30px,4vw,48px);line-height:1.05;margin:0}
+.talk dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px 14px;font-size:16px}
+.talk dt{color:#f3a560;font-weight:600;font-size:14px;padding-top:2px}
+.talk dd{margin:0;overflow-wrap:anywhere}
+.talk a{color:#fff}
+dialog{border:0;padding:0;border-radius:12px;max-width:min(94vw,1000px);background:#fff}
+dialog::backdrop{background:rgba(8,14,24,.8)}
+dialog img{max-height:86vh;width:auto;margin:auto}
+dialog button{position:absolute;top:8px;right:8px}
+.v3d{position:relative;height:clamp(300px,calc(100vh - 500px),600px);border-radius:10px;overflow:hidden;background:#e8eaed;touch-action:none}
+.v3d canvas{display:block;width:100%;height:100%}
+.m3msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#5a5e66;font-size:15px;text-align:center;padding:16px}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mtop{display:none}
+@media(max-width:1000px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;height:auto;z-index:5;padding:10px 16px;gap:8px;flex-direction:row;align-items:center;overflow:visible}
+ .me,.reach{display:none}
+ .mtop{display:block;font:600 17px "Space Grotesk",sans-serif;white-space:nowrap}
+ .nav{flex-direction:row;overflow-x:auto;gap:4px}
+ .nav a{flex:none;min-height:40px}
+ .nav a.on{box-shadow:inset 0 -3px var(--or)}
+ .top,.case,.talk{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .axis,.tr{grid-template-columns:minmax(0,1fr);gap:4px}.axis>span:first-child{display:none}
+ .row{grid-template-columns:minmax(0,1fr)}
+ .talk dl{grid-template-columns:minmax(0,1fr);gap:2px}.talk dd{margin-bottom:8px}
+ .mtop{display:none}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="me">
+    <div class="mono" aria-hidden="true">JS</div>
+    <h1>Josua Luhut Sadana</h1>
+    <p>Electrical engineer who improves how plants run, from process improvement and lean to automation and industrial IoT.</p>
+  </div>
+  <div class="mtop">Josua L. Sadana</div>
+  <nav class="nav" id="nav">
+    <a href="#overview">Overview</a>
+    <a href="#career">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="reach">
+    <a href="mailto:josuasadana@gmail.com"><b>josuasadana@gmail.com</b></a>
+    <span>+62 821-4798-2616</span>
+    <a href="https://linkedin.com/in/josualuhutsadana">linkedin.com/in/josualuhutsadana</a>
+    <span>Bekasi, Indonesia</span>
+  </div>
+</aside>
+
+<main>
+<section id="overview">
+  <div class="top">
+    <div class="hero">
+      <p class="lab">Josua Luhut Sadana · Electrical Engineer</p>
+      <h2>I turn shop-floor problems into working fixes</h2>
+      <p>Hands-on in manufacturing operations, instrumentation and application engineering. I review process parameters, trace non-conformances to their root cause, design the fix down to a drawing the workshop can build, and make the data tools that keep production on plan.</p>
+      <p class="open">Open to process, continuous improvement and plant engineering roles · Bekasi, Indonesia</p>
+      <div class="cta"><a class="btn hot" href="mailto:josuasadana@gmail.com">Email me</a><button class="btn ghost" id="copy" type="button">Copy email</button><a class="btn ghost" href="https://linkedin.com/in/josualuhutsadana">LinkedIn</a></div>
+      <div class="kpis">
+        <div class="k hot"><b>−54%</b><span>peak vibration at a machine infeed, simulated</span></div>
+        <div class="k"><b>7</b><span>departments rotated across a manufacturing plant</span></div>
+        <div class="k"><b>4</b><span>companies across manufacturing, sales engineering and field work</span></div>
+        <div class="k"><b>4</b><span>certificates in PLC, predictive maintenance, electrical safety and English</span></div>
+      </div>
+    </div>
+    <div class="card sim">
+      <video id="vid" src="img/infeed-sim.mp4" poster="img/infeed-poster.webp" muted loop playsinline preload="metadata" aria-label="Animated simulation of tubes vibrating between the guider wheel and the machine, before and after the new entry plate"></video>
+      <div class="in">
+        <div><p class="lab">Featured project</p><h3>Cutting vibration at a machine infeed</h3>
+        <p class="mute" style="margin:0">A 1.50 m free span split in two by a new entry plate: peak vibration down from 2.8× to 1.3× in the simulation, then designed down to a part ready to build.</p></div>
+        <div class="st"><div><b>1.50 → 0.85 m</b><span>longest unsupported span</span></div><div><b>2.8× → 1.3×</b><span>peak vibration, simulated</span></div><div><b>2.2° → 3.9°</b><span>tube bend angle at plate</span></div></div>
+        <div><a class="btn" href="#p-infeed" id="feat">See the project</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="career">
+  <h2>Experience</h2>
+  <p class="sub">Full-time roles, an internship and a freelance project, alongside study and a student organisation.</p>
+  <div class="card">
+    <div class="tl" id="tl"></div>
+  </div>
+  <div id="jobs"></div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="sub">Problems I took from the shop floor and the field to a working result: analysis, design, data tools and instrumentation.</p>
+  <div class="tabs" role="tablist" id="ptabs"></div>
+  <div class="grid" style="gap:16px" id="plist">
+    <div class="card" id="p-infeed" data-t="Infeed vibration">
+      <p class="lab">Process improvement · Defect prevention · Step 1</p>
+      <h3 style="font-size:24px">Cutting vibration at a machine infeed</h3>
+      <div class="case" style="margin-top:14px">
+        <dl>
+          <div><dt>Problem</dt><dd>Tubes ran one 1.50 m unsupported span from the guider wheel into the stranding machine and vibrated, a direct risk of fibre defects such as a step in the OTDR trace.</dd></div>
+          <div><dt>Analysis</dt><dd>Modelled the span as a vibrating string and built an interactive simulation comparing the current set-up with a new entry plate that splits the span in two (0.85 m + 0.65 m).</dd></div>
+          <div><dt>Expected result</dt><dd>Peak vibration drops from 2.8× to 1.3× in the simulation, about 54% lower, for a small extra bend at the plate.</dd></div>
+          <div><dt>Skills used</dt><dd class="tools"><span>Vibration analysis</span><span>Simulation</span><span>Technical drawing</span><span>3D modelling</span></dd></div>
+        </dl>
+        <div>
+          <div class="cmp" id="cmp2"></div>
+          <p class="cap">Grey: current set-up. Orange: proposed. Values from the simulation.</p>
+          <a class="btn" style="margin-top:12px" href="#p-plate">Next: the plate design</a>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="p-plate" data-t="Support plate design">
+      <p class="lab">Mechanical design · Same project, step 2</p>
+      <h3 style="font-size:24px">Designing the support plate the workshop can build</h3>
+      <div class="case" style="margin-top:14px">
+        <div>
+          <dl>
+            <div><dt>Design</dt><dd>Turned the idea into a part the workshop can build: a full technical drawing with front view, section A–A and a detail of the ceramic eyelet.</dd></div>
+          </dl>
+          <table class="spec" style="margin-top:14px"><tbody>
+        <tr><td>Material</td><td>SS304, 10 mm thick, Ø170 mm</td></tr>
+        <tr><td>Eyelets</td><td>12 ceramic, Ø5 bore, R1 rounded lip, on PCD 100</td></tr>
+        <tr><td>Alignment</td><td>Eyelets in line with the guider wheel grooves</td></tr>
+        <tr><td>Mounting</td><td>4 × Ø6.6 bolts on PCD 150, tolerance ±0.2</td></tr>
+      </tbody></table>
+          <a class="btn" style="margin-top:14px" href="#p-3d">Next: the 3D model</a>
+        </div>
+        <button class="cert" style="cursor:zoom-in" data-big="img/plate-drawing.webp" data-alt="Technical drawing of the entry plate"><img src="img/plate-drawing.webp" alt="Technical drawing of the entry plate: front view, section A–A and eyelet detail" style="aspect-ratio:1800/1272"><span>Technical drawing, ready for fabrication <small>Click to enlarge</small></span></button>
+      </div>
+    </div>
+    <div class="card" id="p-3d" data-t="3D model">
+      <p class="lab">3D modelling · Same project, step 3</p>
+      <h3 style="font-size:24px">The support plate in 3D</h3>
+      <div id="model3d" style="margin-top:10px">
+        <dl style="margin:0 0 12px"><dd style="margin:0" class="mute">Built from the same dimensions as the drawing. Drag to rotate, scroll or pinch to zoom; Section cuts the plate open to show the stepped hole and the eyelet seated in it.</dd></dl>
+        <div class="v3d" id="v3d" role="img" aria-label="3D model of the steel entry plate with pink ceramic eyelets, bolts, the central FRP guide pipe and coloured tubes running through the eyelets"><p class="m3msg" id="m3msg">Loading 3D model…</p></div>
+    <div class="vbar">
+      <button id="v34" aria-pressed="true">3/4</button><button id="vFr" aria-pressed="false">Front</button><button id="vSd" aria-pressed="false">Side</button>
+      <button id="vCut" aria-pressed="false">Section</button><button id="vTube" aria-pressed="true">Tubes &amp; FRP pipe</button><button id="vRot" aria-pressed="true">Auto-rotate</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="p-dashboard" data-t="Production dashboard">
+      <p class="lab">Production planning · Data tool</p>
+      <h3 style="font-size:24px">A production dashboard for the shop floor</h3>
+      <div class="case" style="margin-top:14px">
+        <dl>
+          <div><dt>Problem</dt><dd>Output, rejects, downtime and NCRs lived in separate spreadsheets, so overloads and missed targets showed up late.</dd></div>
+          <div><dt>Approach</dt><dd>Designed one dashboard fed by Excel uploads, with five views: Overview, Production, Downtime, NCR and Machines. Target output is modelled as OEE × machine speed × shift time and rolled into weekly capacity by shift, machine and day.</dd></div>
+          <div><dt>What it shows</dt><dd>Planned vs actual output, OEE by machine, downtime causes and open NCRs, plus alerts and alternative-machine suggestions when a line is overloaded.</dd></div>
+        </dl>
+        <div>
+          <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="shot"><img id="dimg" src="img/dash-overview.webp" alt="Production dashboard, Overview view" width="1280" height="695"></div>
+      <p class="cap">Sample data</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card case" id="p-weather" data-t="Weather station">
+      <dl>
+        <div><p class="lab">Field instrumentation · Nov – Dec 2025</p><h3>A weather station at a volcano post</h3></div>
+        <div><dt>Context</dt><dd>Freelance technical support for PT Telematika Aset Monitoring at the Gede Volcano Observation Post.</dd></div>
+        <div><dt>What I did</dt><dd>Installed and configured the weather station, checked sensor accuracy for temperature, humidity, rainfall and wind, and set up TCP/IP for remote monitoring.</dd></div>
+        <div><dt>Result</dt><dd>Live data streaming to a monitoring dashboard, backed by installation documentation and a technical report.</dd></div>
+      </dl>
+      <div>
+        <div class="gal">
+          <img src="img/ws-mast.webp" alt="Weather station sensor mast">
+          <img src="img/ws-panel.webp" alt="Weather station control panel">
+          <div class="wide"><img src="img/ws-dashboard.webp" alt="Live weather monitoring dashboard"></div>
+        </div>
+        <p class="cap">Sensor mast · control panel · live monitoring dashboard</p>
+      </div>
+    </div>
+    <div class="card case" id="p-irrigation" data-t="IoT irrigation">
+      <dl>
+        <div><p class="lab">Final year research</p><h3>IoT-based automatic irrigation</h3></div>
+        <div><dt>Problem</dt><dd>Mustard green (Brassica juncea L.) seedlings need steady soil moisture; manual watering is uneven and easy to miss.</dd></div>
+        <div><dt>Approach</dt><dd>An ESP32 reads soil moisture and light, and fuzzy logic decides when the pump runs. Data travels over MQTT to MySQL and Grafana, with a live mobile dashboard.</dd></div>
+        <div><dt>Tools</dt><dd class="tools"><span>ESP32</span><span>Fuzzy logic in MATLAB</span><span>MQTT</span><span>MySQL</span><span>Grafana</span></dd></div>
+      </dl>
+      <div>
+        <div class="gal">
+          <img src="img/irr-bed.webp" alt="Mustard green seedling bed">
+          <img src="img/irr-schematic.webp" alt="Irrigation circuit schematic">
+          <div class="wide"><img src="img/irr-dashboard.webp" alt="Live IoT irrigation dashboard"></div>
+        </div>
+        <p class="cap">Seedling bed · circuit schematic · live IoT dashboard</p>
+      </div>
+    </div>
+    <div class="card" id="p-lean" data-t="Standards and lean">
+      <p class="lab">Operations · Standards and lean</p>
+      <h3 style="font-size:24px">Keeping the floor organised and under control</h3>
+      <p class="mute">Smaller improvements from a cross-functional rotation through seven departments, from production and quality to warehouse and HSE.</p>
+      <div class="grid six" id="six" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>What I bring to your plant</h2>
+  <p class="sub">Three things I do end to end, the tools behind them, and the project that shows each one.</p>
+  <div class="grid three">
+    <div class="card"><p class="lab">Find the cause</p><h3>Root cause analysis and quality</h3><p class="mute">Review process parameters, analyse NCR cases and trace defects to their root cause, then follow through with corrective actions and SOPs.</p><div class="tools"><span>RCA &amp; corrective action</span><span>Process parameter review</span><span>FIFO, 6S, waste analysis</span><span>SOP &amp; WI</span></div><p class="ev">See: <a href="#p-infeed">infeed vibration</a> · <a href="#p-lean">standards and lean</a></p></div>
+    <div class="card"><p class="lab">Design the fix</p><h3>From simulation to a buildable part</h3><p class="mute">Model the problem, compare options in a simulation, then deliver a technical drawing with tolerances and a 3D model the workshop can build from.</p><div class="tools"><span>Simulation</span><span>Technical drawing</span><span>3D modelling</span><span>AutoCAD</span><span>MATLAB</span></div><p class="ev">See: <a href="#p-plate">plate drawing</a> · <a href="#p-3d">3D model</a></p></div>
+    <div class="card"><p class="lab">Make it visible</p><h3>Data tools, automation and IoT</h3><p class="mute">Production dashboards and OEE-based capacity planning, PLC–HMI programming, and sensor-to-screen IoT systems over MQTT and TCP/IP.</p><div class="tools"><span>Production planning (OEE)</span><span>PLC–HMI</span><span>ESP32</span><span>MQTT</span><span>Grafana</span></div><p class="ev">See: <a href="#p-dashboard">production dashboard</a> · <a href="#p-weather">weather station</a> · <a href="#p-irrigation">IoT irrigation</a></p></div>
+  </div>
+  <div class="grid sk" id="sk"></div>
+</section>
+
+<section id="credentials">
+  <h2>Certified, not just self-taught</h2>
+  <p class="sub">Click a certificate to see it full size.</p>
+  <div class="grid certs" id="certs"></div>
+  <div class="grid edu">
+    <div class="card dark"><p class="lab">Education</p><h3>University of Jember</h3><p class="mute" style="margin:0">B.Eng. Electrical Engineering · 2020 – 2024 · GPA 3.33 / 4.00</p></div>
+    <div class="card dark"><p class="lab">Organization</p><h3>Electrical Engineering Student Association</h3><p class="mute" style="margin:0">Talent Interest Department · Apr 2022 – Dec 2023 · organized academic and non-academic programs</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="talk">
+    <h2>Ready to help your plant run better.</h2>
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:josuasadana@gmail.com">josuasadana@gmail.com</a></dd>
+      <dt>Phone</dt><dd>+62 821-4798-2616</dd>
+      <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/josualuhutsadana">linkedin.com/in/josualuhutsadana</a></dd>
+      <dt>Based in</dt><dd>Bekasi, Indonesia</dd>
+    </dl>
+  </div>
+</section>
+</main>
+</div>
+<dialog id="dlg"><button class="btn" id="dclose" aria-label="Close">Close</button><img id="dbig" alt=""></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const cmp=[
+ {n:'Longest unsupported span',a:1.50,b:0.85,max:1.6,f:v=>v.toFixed(2)+' m'},
+ {n:'Peak vibration',a:2.8,b:1.3,max:3,f:v=>v.toFixed(1)+'×'},
+ {n:'Tube bend angle at plate',a:2.2,b:3.9,max:4.2,f:v=>v.toFixed(1)+'°'}];
+const bars=cmp.map(c=>`<div class="row"><span class="n">${c.n}</span><div class="bars">
+ <div class="bar"><i style="width:${c.a/c.max*100}%"></i><em>${c.f(c.a)}</em></div>
+ <div class="bar new"><i style="width:${c.b/c.max*100}%"></i><em>${c.f(c.b)}</em></div></div></div>`).join('');
+$('#cmp2').innerHTML=bars;
+
+
+document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('josuasadana@gmail.com');b.textContent='Copied'}catch(_){b.textContent='josuasadana@gmail.com'}setTimeout(()=>b.textContent='Copy email',2500)});
+
+// timeline: Jan 2020 .. Jan 2027
+const T0=2020,T1=2027,pos=(y,m)=>((y+(m-1)/12)-T0)/(T1-T0)*100;
+const tl=[
+ {g:'Work experience'},
+ {w:'PT Yangtze Optical Fibre Indonesia',r:'Management Trainee',k:'Full-time',d:'Aug 2026 – present',s:[2026,8],e:[2027,1],t:'now'},
+ {w:'PT Duta Indomandiri',r:'Application Engineer',k:'Full-time',d:'9 months',s:[2025,1],e:[2025,10],t:'work'},
+ {g:'Internship and freelance'},
+ {w:'PT Telematika Aset Monitoring',r:'Technical Support',k:'Freelance project',d:'2 months',s:[2025,11],e:[2026,1],t:'short'},
+ {w:'PT Bakrie Pipe Industries',r:'Plant Engineer',k:'Internship',d:'6 months',s:[2023,7],e:[2024,1],t:'short'},
+ {g:'Education and organisation'},
+ {w:'University of Jember',r:'B.Eng. Electrical Engineering',k:'Education',d:'2020 – 2024',s:[2020,1],e:[2025,1],t:'edu'},
+ {w:'EE Student Association',r:'Talent Interest Department',k:'Organisation',d:'Apr 2022 – Dec 2023',s:[2022,4],e:[2024,1],t:'org'}];
+let h=`<div class="axis"><span></span><div class="ticks">${[2020,2021,2022,2023,2024,2025,2026].map(y=>`<span style="left:${pos(y,7)}%">${y}</span>`).join('')}</div></div>`;
+h+=tl.map(x=>x.g?`<p class="tg">${x.g}</p>`:`<div class="tr"><div class="who"><b>${x.w}</b><span>${x.r} · ${x.k} · ${x.d}</span></div><div class="track"><div class="seg ${x.t}" style="left:${pos(...x.s)}%;width:${pos(...x.e)-pos(...x.s)}%"></div></div></div>`).join('');
+$('#tl').innerHTML=h;
+
+const jobs=[
+ ['Work experience',[
+  ['Aug 2026 – Present','PT Yangtze Optical Fibre Indonesia','Management Trainee · Process Engineering','Full-time','Rotated across 7 departments; now in Process Engineering driving improvements, NCR analysis and RCA.'],
+  ['Jan – Sep 2025','PT Duta Indomandiri','Application Engineer · Jakarta','Full-time','Built technical and commercial proposals for pumps, valves, motors, seals and instrumentation; advised customers on the right fit.']]],
+ ['Internship and freelance',[
+  ['Nov – Dec 2025','PT Telematika Aset Monitoring','Technical Support · Gede Volcano Observation Post','Freelance project','Installed and commissioned a weather station, including sensors and TCP/IP remote monitoring. Delivered on a fixed project scope.'],
+  ['Jul – Dec 2023','PT Bakrie Pipe Industries','Plant Engineer Intern · Bekasi','Internship','Monitored motors, inverters and relays; supported electrical troubleshooting and preventive maintenance on production lines.']]]];
+$('#jobs').innerHTML=jobs.map(([g,list])=>`<p class="jg">${g}</p><div class="grid jobs">${list.map(j=>`<div class="card"><p class="lab">${j[0]}</p><h3>${j[1]}</h3><p style="font-size:14px;font-weight:600;margin:0">${j[2]}</p><span class="tag ${j[3]=='Full-time'?'full':''}">${j[3]}</span><p class="mute" style="font-size:15px;margin:10px 0 0">${j[4]}</p></div>`).join('')}</div>`).join('');
+
+
+
+
+const six=[
+ ['Quality','Root cause analysis','Review process parameters and analyse NCR cases to find root causes and propose corrective actions.'],
+ ['Planning','Capacity planning','Target output modelled as OEE × machine speed × shift time, rolled into weekly capacity by shift, machine and day.'],
+ ['Maintenance','Spare part monitoring','Built a dashboard system to track spare parts for tools room equipment.'],
+ ['Standards','SOPs & work instructions','Drafted SOPs and WIs for Warehouse, hand-lift operation, fire extinguisher use (HSE) and the FFD facility.'],
+ ['Lean','FIFO, 6S & waste','Initiated FIFO implementation, 6S and waste analysis to keep the floor organised and material moving.'],
+ ['Cost','Material usage control','Built a usage calculation to control raw material consumption.']];
+$('#six').innerHTML=six.map(s=>`<div class="card"><p class="lab">${s[0]}</p><h3>${s[1].replace('&','&amp;')}</h3><p>${s[2]}</p></div>`).join('');
+
+const views=[['overview','Overview'],['production','Production'],['downtime','Downtime'],['ncr','NCR'],['machines','Machines']];
+const tabs=$('#tabs');
+tabs.innerHTML=views.map((v,i)=>`<button role="tab" id="tab-${v[0]}" aria-selected="${i==0}" data-v="${v[0]}">${v[1]}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ for(const x of tabs.children)x.setAttribute('aria-selected',x===b);
+ $('#dimg').src='img/dash-'+b.dataset.v+'.webp';$('#dimg').alt='Production dashboard, '+b.textContent+' view';});
+
+const sk=[
+ ['Electrical & Instrumentation',['Analog/digital industrial sensors','Sensor inspection & calibration','Motors & inverters','Pumps, valves, relays, seals','Preventive maintenance']],
+ ['PLC & Automation',['Mitsubishi GX Works2/3, GT Designer3','Omron CX-Programmer','Schneider M221, Vijeo Designer','Modbus RTU/TCP','4–20 mA scaling','PLC–HMI']],
+ ['IoT & Data',['ESP32','Arduino IDE','Raspberry Pi','MQTT','TCP/IP','Node-RED','Grafana','MySQL']],
+ ['Software',['Microsoft Excel','Python','MATLAB','AutoCAD','Microsoft Visio','VS Code','DBeaver']],
+ ['Languages',['Indonesian · fluent','English · professional working proficiency']]];
+const esc=s=>s.replace(/&/g,'&amp;');
+$('#sk').innerHTML=sk.map(g=>`<div class="card"><h3>${esc(g[0])}</h3><div class="tools">${g[1].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('');
+
+const certs=[['pdm','Predictive maintenance','BBPVP'],['plc','Schneider PLC M221','Oct 2025'],['k3','Electrical safety (K3)','Oct 2025'],['english','English proficiency','TOEFL ITP 497']];
+$('#certs').innerHTML=certs.map(c=>`<button class="cert" data-big="img/cert-${c[0]}.webp" data-alt="${c[1]} certificate"><img src="img/cert-${c[0]}.webp" alt="${c[1]} certificate"><span>${c[1]}<small>${c[2]}</small></span></button>`).join('');
+
+const dlg=$('#dlg');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(!b)return;
+ $('#dbig').src=b.dataset.big;$('#dbig').alt=b.dataset.alt;try{dlg.showModal()}catch(_){}});
+$('#dclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// views: one section at a time, routed on the hash
+const links=[...document.querySelectorAll('#nav a')];
+const secs=[...document.querySelectorAll('main > section')];
+const projs=[...document.querySelectorAll('#plist > .card')];
+const ptabs=$('#ptabs');
+ptabs.innerHTML=projs.map(p=>`<button type="button" role="tab" data-p="${p.id}" aria-selected="false">${p.dataset.t}</button>`).join('');
+const v=$('#vid'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showProj(id){for(const p of projs)p.hidden=p.id!==id;for(const b of ptabs.children)b.setAttribute('aria-selected',b.dataset.p===id);}
+function route(){
+ let id=location.hash.slice(1)||'overview',el=document.getElementById(id);
+ if(!el)id='overview',el=document.getElementById(id);
+ const sec=el.closest('main > section')||document.getElementById('overview');
+ const pc=el.closest('#plist > .card');if(pc)showProj(pc.id);else if(sec.id==='projects'&&projs.every(p=>p.hidden))showProj(projs[0].id);
+ for(const s of secs)s.hidden=s!==sec;
+ for(const a of links)a.classList.toggle('on',a.getAttribute('href')==='#'+sec.id);
+ if(sec.id==='overview'&&!still)v.play().catch(()=>{});else v.pause();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+ptabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.p;});
+addEventListener('hashchange',route);
+route();
+// arrow keys move between views
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,button,.v3d'))return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ const i=links.findIndex(a=>a.classList.contains('on'));const n=links[(i+(e.key==='ArrowRight'?1:-1)+links.length)%links.length];location.hash=n.getAttribute('href');});
+
+// video: autoplay unless reduced motion
+if(still)v.controls=true;
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {buildPlate,FIBRE} from './plate3d.js';
+window.plateP={od:170,t:10,dc:26,pcd:100,n:12,d1:10,d2:14,di:5,rr:1,tube:2.5,nb:4,db:6.6,pcdb:150,cb:3};
+const box=document.getElementById('v3d'),msg=document.getElementById('m3msg');
+try{
+ const ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+ ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.outputColorSpace=THREE.SRGBColorSpace;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;
+ ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.localClippingEnabled=true;
+ box.appendChild(ren.domElement);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xe8eaed);
+ const pm=new THREE.PMREMGenerator(ren);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,1,20000);
+ const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=1.2;
+ const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;scene.add(sun);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x9aa0a8,0.35));
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),new THREE.ShadowMaterial({opacity:.16}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const cut=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
+ const M={plate:new THREE.MeshStandardMaterial({color:0xd3d8dd,metalness:.55,roughness:.38}),
+  eyelet:new THREE.MeshPhysicalMaterial({color:0xe896bb,roughness:.28,clearcoat:.7,clearcoatRoughness:.2}),
+  bolt:new THREE.MeshStandardMaterial({color:0x2b2e33,metalness:.7,roughness:.4}),socket:new THREE.MeshBasicMaterial({color:0x0b0c0d}),
+  pipe:new THREE.MeshStandardMaterial({color:0xe4e8ec,metalness:.65,roughness:.22}),frp:new THREE.MeshStandardMaterial({color:0xd9cfae,roughness:.6}),
+  tube:FIBRE.map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.45}))};
+ const cap=new THREE.MeshBasicMaterial({color:0x7d8792,side:THREE.BackSide}),capE=new THREE.MeshBasicMaterial({color:0xc9578a,side:THREE.BackSide});
+ const all=[M.plate,M.eyelet,M.bolt,M.socket,M.pipe,M.frp,...M.tube,cap,capE];
+ all.forEach(x=>{x.side=(x===cap||x===capE)?THREE.BackSide:(x===M.plate||x===M.eyelet)?THREE.FrontSide:THREE.DoubleSide;x.clipShadows=true;});
+ let root=null,R=85,st={cut:false,tubes:true,view:'34'};
+ function build(){
+  const p=window.plateP;if(!p)return;
+  if(root){scene.remove(root);root.traverse(o=>o.geometry&&o.geometry.dispose());}
+  const g=buildPlate(THREE,p,{withPipe:true,withTubes:true,mat:M});
+  [...g.userData.parts.plate,...g.userData.parts.eyelet].forEach(me=>{const c=new THREE.Mesh(me.geometry,me.material===M.eyelet?capE:cap);c.visible=st.cut;c.userData.cap=true;g.add(c);});
+  root=new THREE.Group();root.add(g);root.rotation.y=Math.PI/2;scene.add(root);
+  R=p.od/2;ground.position.y=-R-2;
+  sun.position.set(R*3,R*6,R*3.5);const sc=sun.shadow.camera;sc.left=sc.bottom=-R*4;sc.right=sc.top=R*4;sc.near=1;sc.far=R*20;sc.updateProjectionMatrix();
+  apply();
+ }
+ function apply(){
+  if(!root)return;
+  all.forEach(x=>x.clippingPlanes=st.cut?[cut]:[]);
+  root.traverse(o=>{if(o.userData.cap)o.visible=st.cut;});
+  const parts=root.children[0].userData.parts;[...parts.tube,...parts.pipe].forEach(me=>me.visible=st.tubes);
+ }
+ function view(v,instant){
+  st.view=v;const d=R*({'34':4.6,'fr':6.2,'sd':3.4,'cut':1}[v]);const pos={'34':[d*.72,d*.32,d*.62],'fr':[d*.95,d*.06,.001],'sd':[R*.3,d*.05,d*.95],'cut':[R*.5,(window.plateP.pcd/2)+R*.32,R*1.05]}[v];
+  cam.position.set(...pos);if(v==='cut')ctl.target.set(0,window.plateP.pcd/2*.92,0);else ctl.target.set(v==='34'?R*.45:v==='sd'?R*.3:0,0,0);ctl.update();
+  [['v34','34'],['vFr','fr'],['vSd','sd']].forEach(([id,k])=>document.getElementById(id).setAttribute('aria-pressed',k===v));
+ }
+ function size(){const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+ let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(box);
+ const roV=new ResizeObserver(size);roV.observe(box);
+ function loop(){requestAnimationFrame(loop);if(!vis)return;ctl.update();ren.render(scene,cam);}
+ window.addEventListener('platechange',build);
+ const tg=(id,k)=>document.getElementById(id).addEventListener('click',e=>{st[k]=!st[k];e.currentTarget.setAttribute('aria-pressed',st[k]);apply();});
+ tg('vTube','tubes');
+ document.getElementById('vCut').addEventListener('click',e=>{st.cut=!st.cut;e.currentTarget.setAttribute('aria-pressed',st.cut);st.tubes=!st.cut;document.getElementById('vTube').setAttribute('aria-pressed',st.tubes);if(st.cut){ctl.autoRotate=false;document.getElementById('vRot').setAttribute('aria-pressed',false);view('cut');}else view('34');apply();});
+ document.getElementById('vRot').addEventListener('click',e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.setAttribute('aria-pressed',ctl.autoRotate);});
+ document.getElementById('vRot').setAttribute('aria-pressed',ctl.autoRotate);
+ document.getElementById('v34').onclick=()=>view('34');document.getElementById('vFr').onclick=()=>view('fr');document.getElementById('vSd').onclick=()=>view('sd');
+ window.__m3d={view,set:(k,v)=>{st[k]=v;apply();},ctl,ren,scene,cam,st};
+ build();size();view('34');loop();msg.remove();
+}catch(e){msg.textContent='The 3D model cannot be shown on this device (WebGL is not available).';}
+</script>
+</body>
+</html>
