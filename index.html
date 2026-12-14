@@ -150,6 +150,11 @@ p{margin:0 0 10px}
 .cert img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
 .cert span{font-size:14px;font-weight:600;padding:0 4px 4px}
 .cert small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cert .cd{margin-top:4px;line-height:1.35}
+.nocert{cursor:default}
+.ph{aspect-ratio:4/3;border-radius:8px;background:var(--soft);display:grid;place-content:center;text-align:center;color:var(--or2)}
+.ph b{font:700 34px "Space Grotesk",sans-serif}
+.ph small{color:var(--or2)!important}
 .edu{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px}
 .dark{background:var(--navy);color:#eef1f5;border-color:var(--navy)}
 .dark .lab{color:#f3a560}.dark .mute{color:#b9c4d4}
@@ -226,7 +231,7 @@ dialog button{position:absolute;top:8px;right:8px}
         <div class="k hot"><b>−54%</b><span>peak vibration at a machine infeed, simulated</span></div>
         <div class="k"><b>7</b><span>departments rotated across a manufacturing plant</span></div>
         <div class="k"><b>4</b><span>companies across manufacturing, sales engineering and field work</span></div>
-        <div class="k"><b>4</b><span>certificates in PLC, predictive maintenance, electrical safety and English</span></div>
+        <div class="k"><b>4</b><span>industrial trainings in PLC, predictive maintenance and electrical safety</span></div>
       </div>
     </div>
     <div class="card sim">
@@ -375,8 +380,8 @@ dialog button{position:absolute;top:8px;right:8px}
 </section>
 
 <section id="credentials">
-  <h2>Certified, not just self-taught</h2>
-  <p class="sub">Click a certificate to see it full size.</p>
+  <h2>Training and certifications</h2>
+  <p class="sub">Four industrial trainings and an English test. Click a certificate to see it full size.</p>
   <div class="grid certs" id="certs"></div>
   <div class="grid edu">
     <div class="card dark"><p class="lab">Education</p><h3>University of Jember</h3><p class="mute" style="margin:0">B.Eng. Electrical Engineering · 2020 – 2024 · GPA 3.33 / 4.00</p></div>
@@ -433,9 +438,9 @@ $('#tl').innerHTML=h;
 const jobs=[
  ['Work experience',[
   ['Aug 2026 – Present','PT Yangtze Optical Fibre Indonesia','Management Trainee · Process Engineering','Full-time','Rotated across 7 departments; now in Process Engineering driving improvements, NCR analysis and RCA.'],
-  ['Jan – Sep 2025','PT Duta Indomandiri','Application Engineer · Jakarta','Full-time','Built technical and commercial proposals for pumps, valves, motors, seals and instrumentation; advised customers on the right fit.']]],
+  ['Jan – Sep 2025','PT Duta Indomandiri','Application Engineer · Jakarta','Full-time','Prepared technical and commercial proposals for pumps, valves, motors, mechanical seals and instrumentation; recommended products from each customer’s application and coordinated specifications with principals and manufacturers.']]],
  ['Internship and freelance',[
-  ['Nov – Dec 2025','PT Telematika Aset Monitoring','Technical Support · Gede Volcano Observation Post','Freelance project','Installed and commissioned a weather station, including sensors and TCP/IP remote monitoring. Delivered on a fixed project scope.'],
+  ['Nov – Dec 2025','PT Telematika Aset Monitoring','Technical Support · South Jakarta','Freelance project','Installed and commissioned a weather station at the Gede Volcano Observation Post, verified sensor accuracy, configured TCP/IP remote monitoring and wrote the commissioning report.'],
   ['Jul – Dec 2023','PT Bakrie Pipe Industries','Plant Engineer Intern · Bekasi','Internship','Monitored motors, inverters and relays; supported electrical troubleshooting and preventive maintenance on production lines.']]]];
 $('#jobs').innerHTML=jobs.map(([g,list])=>`<p class="jg">${g}</p><div class="grid jobs">${list.map(j=>`<div class="card"><p class="lab">${j[0]}</p><h3>${j[1]}</h3><p style="font-size:14px;font-weight:600;margin:0">${j[2]}</p><span class="tag ${j[3]=='Full-time'?'full':''}">${j[3]}</span><p class="mute" style="font-size:15px;margin:10px 0 0">${j[4]}</p></div>`).join('')}</div>`).join('');
 
@@ -459,16 +464,23 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  $('#dimg').src='img/dash-'+b.dataset.v+'.webp';$('#dimg').alt='Production dashboard, '+b.textContent+' view';});
 
 const sk=[
- ['Electrical & Instrumentation',['Analog/digital industrial sensors','Sensor inspection & calibration','Motors & inverters','Pumps, valves, relays, seals','Preventive maintenance']],
- ['PLC & Automation',['Mitsubishi GX Works2/3, GT Designer3','Omron CX-Programmer','Schneider M221, Vijeo Designer','Modbus RTU/TCP','4–20 mA scaling','PLC–HMI']],
+ ['Electrical & Instrumentation',['Analog/digital industrial sensors','Sensor inspection & calibration','Electrical troubleshooting','Motors & inverters','Pumps, valves, relays, mechanical seals','Preventive maintenance']],
+ ['PLC & Automation',['Mitsubishi GX Works2/3, GT Designer3','Omron CX-Programmer/CX-Designer','Schneider M221 (EcoStruxure Machine Expert Basic), Vijeo Designer','Ladder logic, timers, counters, interlocks','Modbus RTU/TCP','4–20 mA analog scaling','PLC–HMI integration']],
  ['IoT & Data',['ESP32','Arduino IDE','Raspberry Pi','MQTT','TCP/IP','Node-RED','Grafana','MySQL']],
  ['Software',['Microsoft Excel','Python','MATLAB','AutoCAD','Microsoft Visio','VS Code','DBeaver']],
- ['Languages',['Indonesian · fluent','English · professional working proficiency']]];
+ ['Languages',['Indonesian · native','English · professional working proficiency']]];
 const esc=s=>s.replace(/&/g,'&amp;');
 $('#sk').innerHTML=sk.map(g=>`<div class="card"><h3>${esc(g[0])}</h3><div class="tools">${g[1].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('');
 
-const certs=[['pdm','Predictive maintenance','BBPVP'],['plc','Schneider PLC M221','Oct 2025'],['k3','Electrical safety (K3)','Oct 2025'],['english','English proficiency','TOEFL ITP 497']];
-$('#certs').innerHTML=certs.map(c=>`<button class="cert" data-big="img/cert-${c[0]}.webp" data-alt="${c[1]} certificate"><img src="img/cert-${c[0]}.webp" alt="${c[1]} certificate"><span>${c[1]}<small>${c[2]}</small></span></button>`).join('');
+const certs=[
+ [null,'Basic Mitsubishi PLC Programming','Workshop · 2026','GX Works2/GX Works3, GT Designer3, ladder logic, PLC–HMI integration and troubleshooting.'],
+ ['pdm','Predictive Maintenance Devices for Production Machines','BBPVP Bekasi, Ministry of Manpower · 2025 · 200 hours','Passed all 10 competency units, incl. embedded microcontroller programming and sensor maintenance.'],
+ ['plc','Schneider PLC Workshop (M221)','Instrument Control System · 2025','Modbus RTU/TCP master–slave, 4–20 mA scaling, HMI with Vijeo Designer.'],
+ ['k3','Basic K3 for Electrical in Oil & Gas','Belajar Elektro · 2025','Electrical safety procedures, hazard identification and risk prevention.'],
+ ['english','English proficiency','GE-EPT 497 (TOEFL ITP prediction) · 2025','Professional working proficiency.']];
+$('#certs').innerHTML=certs.map(c=>{const body=`<span>${esc(c[1])}<small>${esc(c[2])}</small><small class="cd">${esc(c[3])}</small></span>`;
+ return c[0]?`<button class="cert" data-big="img/cert-${c[0]}.webp" data-alt="${esc(c[1])} certificate"><img src="img/cert-${c[0]}.webp" alt="${esc(c[1])} certificate">${body}</button>`
+ :`<div class="cert nocert"><div class="ph"><b>PLC</b><small>Mitsubishi · 2026</small></div>${body}</div>`}).join('');
 
 const dlg=$('#dlg');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(!b)return;
